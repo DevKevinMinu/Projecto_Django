@@ -15,6 +15,7 @@ class PatientViewSet(
 ):
     queryset = Patient.objects.all()
     serializer_class = PatientSerializer
+    filterset_fields = ["identification", "last_name"]
 
     @action(
         detail=True,
