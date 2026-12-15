@@ -13,7 +13,7 @@ class PatientViewSet(
     mixins.UpdateModelMixin,
     viewsets.GenericViewSet
 ):
-    queryset = Patient.objects.all()
+    queryset = Patient.objects.all().order_by("id")
     serializer_class = PatientSerializer
     filterset_fields = ["identification", "last_name"]
 
@@ -56,5 +56,5 @@ class TreatmentViewSet(
     mixins.UpdateModelMixin,
     viewsets.GenericViewSet
 ):
-    queryset = Treatment.objects.all()
+    queryset = Treatment.objects.all().order_by("id")
     serializer_class = TreatmentSerializer
