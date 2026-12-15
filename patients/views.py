@@ -16,6 +16,7 @@ class PatientViewSet(
     queryset = Patient.objects.all().order_by("id")
     serializer_class = PatientSerializer
     filterset_fields = ["identification", "last_name"]
+    http_method_names = ["get", "post", "patch", "head", "options"]
 
     @action(
         detail=True,
@@ -58,3 +59,4 @@ class TreatmentViewSet(
 ):
     queryset = Treatment.objects.all().order_by("id")
     serializer_class = TreatmentSerializer
+    http_method_names = ["get", "post", "patch", "head", "options"]

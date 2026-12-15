@@ -301,3 +301,60 @@ class TreatmentAPITests(APITestCase):
         self.assertIsNone(
             response.data["treatment"]
         )
+
+    def test_put_patient_not_allowed(self):
+        url = reverse(
+            "patient-detail",
+            kwargs={"pk": self.patient.id}
+        )
+
+        data = {
+            "identification": self.patient.identification,
+            "first_name": self.patient.first_name,
+            "last_name": "NuevoApellido",
+            "birth_date": str(self.patient.birth_date),
+        }
+
+        response = self.client.put(
+            url,
+            data,
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_405_METHOD_NOT_ALLOWED
+        )
+
+    def test_put_treatment_not_allowed(self):
+        treatment = Treatment.objects.create(
+            patient=self.patient,
+            name="Fisioterapia",
+            start_date="2026-09-21",
+            end_date=None,
+            status="active",
+        )
+
+        url = reverse(
+            "treatment-detail",
+            kwargs={"pk": treatment.id}
+        )
+
+        data = {
+            "patient": self.patient.id,
+            "name": "Nuevo tratamiento",
+            "start_date": "2026-09-21",
+            "end_date": None,
+            "status": "active",
+        }
+
+        response = self.client.put(
+            url,
+            data,
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_405_METHOD_NOT_ALLOWED
+        )
