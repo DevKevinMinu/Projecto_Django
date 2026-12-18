@@ -1,5 +1,6 @@
 from datetime import date, timedelta
 
+from django.template import response
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -251,11 +252,19 @@ class TreatmentAPITests(APITestCase):
             0
         )
 
-    def test_get_active_treatment(self):
-        treatment = Treatment.objects.create(
+    def test_get_active_treatments(self):
+        treatment_1 = Treatment.objects.create(
             patient=self.patient,
             name="Fisioterapia",
             start_date="2026-09-21",
+            end_date=None,
+            status="active",
+       )
+
+        treatment_2 = Treatment.objects.create(
+            patient=self.patient,
+            name="Terapia ocupacional",
+            start_date="2026-09-22",
             end_date=None,
             status="active",
         )
@@ -277,9 +286,17 @@ class TreatmentAPITests(APITestCase):
         )
 
         self.assertEqual(
-            response.data["treatment"]["id"],
-            treatment.id
+            len(response.data["treatments"]),
+            2
         )
+
+        treatment_ids = [
+            treatment["id"]
+            for treatment in response.data["treatments"]
+        ]
+
+        self.assertIn(treatment_1.id, treatment_ids)
+        self.assertIn(treatment_2.id, treatment_ids)
 
     def test_patient_without_active_treatment(self):
         url = reverse(
@@ -298,8 +315,9 @@ class TreatmentAPITests(APITestCase):
             response.data["has_active_treatment"]
         )
 
-        self.assertIsNone(
-            response.data["treatment"]
+        self.assertEqual(
+            response.data["treatments"],
+            []
         )
 
     def test_put_patient_not_allowed(self):
