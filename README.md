@@ -6,6 +6,13 @@ para la administración de pacientes y sus tratamientos.
 El proyecto fue desarrollado como parte de una prueba técnica Backend
 Junior / Semi-Junior.
 
+## Cómo levantar el proyecto con Docker
+
+```bash
+git clone [https://github.com/DevKevinMinu/Projecto_Django.git](https://github.com/DevKevinMinu/Projecto_Django.git)
+cd Projecto_Django
+docker compose up --build
+
 ## Tecnologías
 
 - Python
