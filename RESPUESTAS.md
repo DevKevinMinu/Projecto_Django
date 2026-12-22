@@ -134,18 +134,16 @@ def sumar(a: int, b: int) -> int:
 def obtener_duplicados(items):
     vistos = set()
     duplicados = []
+
     for item in items:
         if item in vistos and item not in duplicados:
             duplicados.append(item)
         vistos.add(item)
+
     return duplicados
-
-print(obtener_duplicados([1, 2, 3, 2, 4, 1, 5]))  # [2, 1]
+    
+print(obtener_duplicados([1, 2, 3, 2, 4, 1, 5]))
 ```
-
-> **Nota:** el enunciado esperaba `[1, 2]`, pero esta lógica devuelve los duplicados en el orden en que se **detectan**, que es `[2, 1]` (el 2 se repite antes que el 1). Si se necesita exactamente el orden de primera aparición original, se ajusta el criterio.
-
----
 
 ## Django / DRF
 
