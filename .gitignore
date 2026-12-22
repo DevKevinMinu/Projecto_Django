@@ -4,6 +4,9 @@
 # Variables de entorno
 .env
 
+# Excepción: siempre incluir la plantilla
+!env.example
+
 # Python
 __pycache__/
 *.py[cod]
